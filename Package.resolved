@@ -1,22 +1,22 @@
 {
-  "originHash" : "26034ad493b21d1ee40edbf3ab43ed701954f64a0e69f0f799ddbd50e883b649",
+  "originHash" : "5324e01cf529ac89cc2a345fa8606c42d9728c93a9311a4d584fb250f70bb908",
   "pins" : [
     {
       "identity" : "combineext",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/CombineCommunity/CombineExt.git",
       "state" : {
-        "revision" : "d7b896fa9ca8b47fa7bcde6b43ef9b70bf8c1f56",
-        "version" : "1.8.1"
+        "revision" : "96a7610ca165e027b24710fc2f04c9ba8d2ce0e6",
+        "version" : "1.9.0"
       }
     },
     {
-      "identity" : "goodreactor",
+      "identity" : "refactor",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/goodrequest/GoodReactor.git",
+      "location" : "https://github.com/plajdo/refactor.git",
       "state" : {
-        "revision" : "70da19aa3834bbe0f578e2488b594c2c5a57dd2d",
-        "version" : "2.3.0"
+        "revision" : "f5012ce1b5b2be531298269c126c95fb2a479a57",
+        "version" : "3.0.0"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-async-algorithms.git",
       "state" : {
-        "revision" : "042e1c4d9d19748c9c228f8d4ebc97bb1e339b0b",
-        "version" : "1.0.4"
+        "revision" : "9d349bcc328ac3c31ce40e746b5882742a0d1272",
+        "version" : "1.1.3"
       }
     },
     {

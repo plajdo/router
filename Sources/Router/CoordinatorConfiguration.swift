@@ -1,6 +1,6 @@
 //
 //  CoordinatorConfiguration.swift
-//  GoodCoordinator_v3
+//  router
 //
 //  Created by Matus Klasovity on 11/06/2025.
 //

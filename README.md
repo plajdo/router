@@ -1,149 +1,139 @@
-# GoodCoordinator
-### 🧭 Programmatic navigation made simple, 100% SwiftUI
+# #router
+### Navigation for [Reactor](https://github.com/plajdo/refactor) made as simple as it can get.
 
-In just 3 lines of code
-```swift
-@Push(makeHome) var home
-func makeHome(model: HomeModel) -> HomeView { HomeView(model: model) }
+## Installation
+Use Swift Package Manager (SPM) to add this package as a dependency. Use the following URL:
 
-route(to: \.home, HomeModel(username: username, password: password))
+```
+https://github.com/plajdo/router.git
 ```
 
 ## Usage
 
-1. <details><summary>Implement a SwiftUI App</summary>
+1. <details><summary>Declare your navigation root</summary>
   
    ```swift
-   @main struct NavigationApp: App {
-       private let coordinator = AppCoordinator(())
+   @NavigationRoot struct AppSceneRouter: View { ... }
 
+   @main struct MyApp: App {
        var body: some Scene {
            WindowGroup {
-               coordinator.makeView()
+               AppSceneRouter()
            }
        }
    }
    ```
 
-   This is a standard implementation for a 100% SwiftUI app.
+   Use the `@NavigationRoot` macro.
    </details>
 
-2. <details><summary>Implement your first coordinator</summary> 
+2. <details><summary>Set up the app context/tabs</summary> 
   
    ```swift
-   import GoodCoordinator
-   
-   final class AppCoordinator: NavigationCoordinator {
-       typealias Input = Void
-       typealias Output = Void
-       var state: NavigationStack = .init()
-
-       @Root(makeRoot) var root
-
-       func makeRoot() -> InitialView {
-           InitialView() /// SwiftUI View!
+   // in AppSceneRouterModel
+   @Navigable enum Destination: Tabs {
+       static var initialDestination: AppSceneRouterModel.Destination {
+           return .landing
        }
+
+       case landing
+       case dashboard
+       case onboarding
    }
    ```
 
-   Don't worry about code you don't understand yet. Feel free to name the `makeRoot` function in any way you prefer. The function returns the view of your choice. However, to get this code to compile, you need to do one more thing:
+   Declare the app context as destinations which conform to `Tabs` protocol. This ensures that each tab/app context has its own, unrelated, navigation tree.
+   Important: Do NOT use `Tabs` protocol for regular navigation later.
    </details>
 
-3. <details><summary>Modify your SwiftUI View a bit</summary>
+3. <details><summary>Switch context by current destination</summary>
   
    ```swift
-   import GoodCoordinator
-   
-   struct InitialView: View, Screen { /// Extend from Screen as well
-       ...
+   @ViewModel private var viewModel = AppSceneRouterModel()
+
+   var body: some View {
+       VStack(spacing: 0) {
+           switch viewModel.destination {
+           case .landing:
+               NavigationStack {
+                   LandingView()
+               }
+               .transition(.opacity)
+
+           case .dashboard:
+               NavigationStack {
+                   DashboardView()
+               }
+               .transition(.opacity)
+
+           case .onboarding:
+               NavigationStack {
+                   OnboardingView()
+               }
+               .transition(.opacity)
+
+           default:
+               Text(String(describing: viewModel.destination))
+           }
+       }
+       .animation(.smooth, value: viewModel.destination)
+   }   
    ```
+   
+   In this stage, your app should be able to start properly and show `LandingView` in a `NavigationStack`.
    </details>
 
-4. <details><summary>Add a navigation step</summary>
+4. <details><summary>Add navigation to screens</summary>
 
    ```swift
-   @Push(makeNewScreen) var openNewScreen
+   @Navigable enum Destination {
+       case login
+       case descriptionText(String)
+   }
+   ```
 
-   func makeNewScreen() -> NewScreen {
-       NewScreen(viewModel: NewScreenViewModel())
+   ```swift
+   var body: some View {
+       content
+           .navigationDestination(isPresented: $viewModel.destination.login) {
+               LoginView()
+           }
+           .sheet(item: $viewModel.destination.infoDialog) { descriptionText in
+               InfoDialogView(text: descriptionText)
+           }
    }
    ```
    
-   Add a step into your coordinator and specify, how the view will get constructed.
+   Use native modifiers from SwiftUI or 3rd party component libraries. Any modifier which takes `Binding<Bool>` or `Binding<Item>` should work.
    </details>
 
 5. <details><summary>Navigate!</summary>
 
    ```swift
-   @EnvironmentObject var router: Router<AppCoordinator>
-
-   // SwiftUI view code
-   Button("Go to new screen") {
-       router.coordinator.route(to: \.openNewScreen)
-   }
-   // More SwiftUI view code
+   // from view
+   viewModel.send(destination: .login)
+   viewModel.send(destination: .infoDialog("Hello, world!"))
+   viewModel.send(destination: nil) // return back
+   
+   // from anywhere in the app
+   #router.route(AppSceneRouterModel.self, .dashboard)
+   #router.pop()
    ```
    
-   Launch the navigation step from your view.
+   Set the destination and watch SwiftUI do the rest!
    </details>
 
-## Logging
-```swift
-struct Logger: CoordinatorLogger {
-
-    func logCoordinatorEvent(_ message: Any, level: LogLevel, fileName: String, lineNumber: Int) {
-        print("[\(level.rawValue)] \(message) [\(fileName):\(lineNumber)]")
+## Side effects
+```swift        
+func reduce(state: inout State, event: Event) {
+    switch event.kind {
+    case .destination(.login):
+        print("User is logging in!")
+    
+    default:
+        break
     }
-
 }
-        
-
-CoordinatorConfiguration.logger = Logger()
 ```
 
-## Installation
-You can use Swift Package Manager (SPM) to import this package. Use the following URL:
-
-```
-https://github.com/GoodRequest/GoodCoordinator-iOS.git
-```
-
-## Advanced examples
-
-### A: Pushing data (forwards data flow)
-
-1. <details><summary>Set your datatype as an Input</summary>
-
-   Modify the navigation step that requires input data - add the data as a parameter.
-
-   Note: navigation steps are limited to 1 input parameter only. This is due to practical reasons, as adding 2 or more input parameters would require disproportional amount of additional function overloads in the code base.
-   If you require multiple input parameters, consider making a `struct` out of them and pass the struct.
-   ```swift
-   final class MyCoordinator: NavigationCoordinator {
-       ...
-       func makeRoot(someData: String) -> RootView {
-           RootView(model: RootModel(data: someData))
-       }
-       ...
-   }
-   ```
-   
-   If your input view is the `@Root` step of a coordinator, change the whole coordinator Input typealias to reflect your datatype:
-   ```swift
-   typealias Input = String
-   ```
-   </details>
-
-2. <details><summary>Navigate</summary>
-
-   In a SwiftUI view:
-   ```swift
-   @State private var username: String = ""
-   ...
-   Button("Push with data") {
-       router.coordinator.route(to: \.step, username)
-   }
-   ```
-   
-   Call the route function with additional parameter as an input. Xcode should automatically autocomplete this function with expected data type.
-   </details>
+Handle side effects as part of `reduce` in Reactor.

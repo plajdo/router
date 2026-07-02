@@ -1,6 +1,6 @@
 //
 //  NavigationRoot.swift
-//  GoodCoordinator_v3
+//  router
 //
 //  Created by Filip Šašala on 11/09/2024.
 //

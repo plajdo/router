@@ -1,6 +1,6 @@
 //
 //  MutableDestination.swift
-//  GoodCoordinator_v3
+//  router
 //
 //  Created by Filip Šašala on 20/09/2024.
 //

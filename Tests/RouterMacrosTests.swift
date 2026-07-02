@@ -1,6 +1,6 @@
 //
-//  MacroCollectionTests.swift
-//  GoodCoordinator
+//  RouterMacrosTests.swift
+//  Router
 //
 //  Created by Filip Šašala on 09/09/2024.
 //
@@ -8,9 +8,9 @@
 import MacroTesting
 import XCTest
 
-@testable import GoodCoordinatorMacros
+@testable import RouterMacros
 
-final class MacroCollectionTests: XCTestCase {
+final class RouterMacrosTests: XCTestCase {
 
     // MARK: - Test invocation
 
