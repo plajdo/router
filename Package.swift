@@ -5,19 +5,19 @@ import PackageDescription
 import CompilerPluginSupport
 
 let package = Package(
-    name: "GoodCoordinator_v3",
+    name: "Router",
     platforms: [
         .iOS(.v16),
         .macOS(.v13)
     ],
     products: [
         .library(
-            name: "GoodCoordinator",
-            targets: ["GoodCoordinator"]
+            name: "Router",
+            targets: ["Router"]
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/goodrequest/GoodReactor.git", .upToNextMajor(from: "2.3.0")),
+        .package(url: "https://github.com/plajdo/refactor.git", .upToNextMajor(from: "3.0.0")),
         .package(url: "https://github.com/apple/swift-collections.git", .upToNextMajor(from: "1.1.3")),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "600.0.0" ..< "603.0.0"),
         .package(url: "https://github.com/pointfreeco/swift-case-paths.git", .upToNextMajor(from: "1.7.2")),
@@ -25,10 +25,10 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "GoodCoordinator",
+            name: "Router",
             dependencies: [
-                .target(name: "GoodCoordinatorMacros"),
-                .product(name: "GoodReactor", package: "GoodReactor"),
+                .target(name: "RouterMacros"),
+                .product(name: "Reactor", package: "refactor"),
                 .product(name: "Collections", package: "swift-collections"),
                 .product(name: "CasePaths", package: "swift-case-paths"),
                 .product(name: "CasePathsCore", package: "swift-case-paths")
@@ -40,7 +40,7 @@ let package = Package(
             ]
         ),
         .macro(
-            name: "GoodCoordinatorMacros",
+            name: "RouterMacros",
             dependencies: [
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax")
@@ -50,9 +50,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "GoodCoordinatorTests",
+            name: "RouterTests",
             dependencies: [
-                .target(name: "GoodCoordinator"),
+                .target(name: "Router"),
                 .product(name: "MacroTesting", package: "swift-macro-testing")
             ],
             path: "./Tests"
