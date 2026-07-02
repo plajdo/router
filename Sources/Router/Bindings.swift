@@ -1,6 +1,6 @@
 //
 //  Binding.swift
-//  GoodCoordinator_v3
+//  router
 //
 //  Created by Point Free Co.
 //

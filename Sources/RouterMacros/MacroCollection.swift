@@ -1,6 +1,6 @@
 //
 //  MacroCollection.swift
-//  GoodCoordinator_v3
+//  router
 //
 //  Created by Filip Šašala on 07/09/2024.
 //

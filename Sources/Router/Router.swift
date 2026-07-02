@@ -1,12 +1,12 @@
 //
 //  Router.swift
-//  GoodCoordinator_v3
+//  router
 //
 //  Created by Filip Šašala on 12/09/2024.
 //
 
 import Collections
-import GoodReactor
+import Reactor
 import IssueReporting
 
 typealias AnyReactor = AnyHashable
@@ -200,7 +200,7 @@ private extension Router {
 
 }
 
-// MARK: - GoodReactor internal
+// MARK: - Reactor internal
 
 public extension Router {
 
